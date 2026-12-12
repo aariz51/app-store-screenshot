@@ -34,6 +34,17 @@ _fc = {}
 
 def font(name, px):
     key = (name, int(px))
+    # Opt-in for scripts the bundled Latin fonts cannot draw (CJK, Arabic,
+    # Devanagari): APPSHOTS_FONT_FILE=<path> [APPSHOTS_FONT_INDEX=<n>] makes
+    # every family use that one font, shaped with raqm. Unset, nothing changes.
+    override = os.environ.get("APPSHOTS_FONT_FILE")
+    if override:
+        if key not in _fc:
+            _fc[key] = ImageFont.truetype(
+                override, max(1, int(px)),
+                index=int(os.environ.get("APPSHOTS_FONT_INDEX", "0")),
+                layout_engine=ImageFont.Layout.RAQM)
+        return _fc[key]
     if key not in _fc:
         file, weight = _FONT_FILES[name]
         f = ImageFont.truetype(os.path.join(FONTS, file), max(1, int(px)))
@@ -254,7 +265,9 @@ def text(cv, lines, fname, size, x, y, maxw, align="left", lh=0.95, color="#FFFF
             else:
                 d.text((cx, cy - asc), t, font=f, fill=hx(accent if tag == "k" else color))
             cx += tw
-        cy += cap + fs * (lh - 0.72)
+        # Opt-in extra leading (APPSHOTS_LH_SCALE, default 1) so accented
+        # capitals (Ä, Ë, É) don't touch the line above in tight styles.
+        cy += cap + fs * (lh * float(os.environ.get("APPSHOTS_LH_SCALE", "1")) - 0.72)
     return cy
 
 

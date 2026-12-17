@@ -24,6 +24,7 @@ _FONT_FILES = {
     "baloo": ("Baloo2-Variable.ttf", 800),
     "manrope": ("Manrope-Variable.ttf", 800),
     "manrope-sb": ("Manrope-Variable.ttf", 600),
+    "manrope-b": ("Manrope-Variable.ttf", 700),
     "manrope-md": ("Manrope-Variable.ttf", 500),
     "archivo-sc": ("Archivo-Variable.ttf", (800, 88)),   # heavy, slightly narrow grotesk (reference A)
     "archivo-black": ("Archivo-Variable.ttf", (900, 100)),  # wide heavy caps (reference C)

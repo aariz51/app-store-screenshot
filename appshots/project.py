@@ -68,6 +68,8 @@ class Project:
             names.add(fr.get("file", ui["screen"]))
         if "tiles" in ui:
             names.add(ui.get("tiles_file", ui["screen"]))
+        for fl in ui.get("floats", []):
+            names.add(fl.get("file", ui["screen"]))
         return names
 
     # ---------------------------------------------------------- access
@@ -116,6 +118,10 @@ class Project:
             tf = ui.get("tiles_file", ui["screen"])
             out["tiles"] = [(tf, b) for b in ui["tiles"]]
         out["badges"] = m.get("badges", [])
+        # Free-placed callouts (pickle-cream): each a real UI region plus where
+        # it floats on the tile, as fractions of the canvas.
+        out["floats"] = [dict(fl, file=fl.get("file", ui["screen"]), radius=fl.get("radius", 28))
+                         for fl in ui.get("floats", [])]
         return out
 
     def copy_override(self, style, m):

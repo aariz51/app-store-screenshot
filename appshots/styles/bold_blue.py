@@ -40,7 +40,7 @@ def clouds(cv, W, H, y, s):
     d = ImageDraw.Draw(lay)
     for cx, r in [(0.02, 0.22), (0.26, 0.17), (0.50, 0.24), (0.76, 0.18), (0.98, 0.23)]:
         d.ellipse([W * cx - W * r, y - W * r * 0.6, W * cx + W * r, y + W * r * 1.4], fill=(255, 255, 255, 255))
-    d.rectangle([0, y + W * 0.1, W, H], fill=(255, 255, 255, 255))
+    d.rectangle([0, min(y + W * 0.1, H), W, H], fill=(255, 255, 255, 255))
     E.drop(cv, lay, (0, 0), "#0B3E91", 0.18, 30 * s, (0, -10 * s))
 
 

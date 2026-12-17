@@ -49,7 +49,7 @@ def tile(project, plat, m, idx):
         fr = u["frames"]
         n = len(fr)
         for i, (f, box) in enumerate(fr[:3]):
-            c = crop((f, box, 40), 0.92 * dk, W * (0.5 if n == 3 else 0.62), rot=[8, -8, 0][i] if n == 3 else -3)
+            c = crop((f, box, 40), 0.92 * dk, W * (0.5 if n == 3 else 0.62), rot=[8, -8, 0][i] if n == 3 else m["ui"][plat].get("tilt", -3))
             ox = [-0.20, 0.20, 0.0][i] if n == 3 else 0
             E.drop(cv, c, (W / 2 - c.width / 2 + W * ox, H * 0.05 + (0 if i == min(n, 3) - 1 else H * 0.03)), "#4A3A5C", 0.22, 30 * s, (0, 20 * s))
         E.headline(cv, lines, "barlow", 190 * s, W * 0.07, H * 0.52, W * 0.86, max_lines=3, align="center", lh=0.92, color=P["ink"], accent=acc)
